@@ -13,7 +13,8 @@ A Spanish-first bingo companion for managing boards, tracking calls, and checkin
 
 ## Features
 
-- Multiple bingo boards with a free center and no fixed number range.
+- Multiple boards with no fixed number range; odd-sized boards have a free center.
+- Per-board grids from 3×3 to 10×10, with 5×5 selected by default and support for mixed sizes.
 - Called-number tracking, undo, and configurable winning patterns.
 - Local progress with installable, offline-capable app assets.
 - Responsive Spanish-first interface.

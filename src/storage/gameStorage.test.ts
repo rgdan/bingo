@@ -33,6 +33,12 @@ describe('game storage', () => {
     expect(loadState()).toEqual({ state, error: null, canSave: true })
     expect(data.get(STORAGE_KEY)).toBe(saved)
   })
+  it('loads mixed board sizes and ignores a retired size preference', () => {
+    const data = storage()
+    const state = { ...initialState(), boards: [validBoard, { id: '2', name: 'Cuatro', numbers: Array.from({ length: 16 }, (_, i) => i + 1) }] }
+    data.set(STORAGE_KEY, JSON.stringify({ version: 1, state: { ...state, boardSize: 'invalid' } }))
+    expect(loadState()).toEqual({ state, error: null, canSave: true })
+  })
   it('rejects corrupt data without changing it', () => {
     const data = storage()
     for (const saved of ['{', JSON.stringify({ version: 2, state: initialState() }), JSON.stringify({ version: 1, state: { ...initialState(), called: [1, 1] } }), JSON.stringify({ version: 1, state: { ...initialState(), boards: [validBoard, validBoard] } }), JSON.stringify({ version: 1, state: { ...initialState(), rules: ['invalid'] } }), JSON.stringify({ version: 1, state: { ...initialState(), theme: 'blue' } }), JSON.stringify({ version: 1, state: { ...initialState(), sound: 1 } }), JSON.stringify({ version: 1, state: { ...initialState(), boards: [{ ...validBoard, numbers: [] }] } })]) {

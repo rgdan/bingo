@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { Board } from '../boards/types'
 import { evaluateBoard } from './detection'
-import type { RuleId } from './definitions'
+import { getAlternatives, type RuleId } from './definitions'
 
 const board: Board = { id: '1', name: 'Tablero 1', numbers: Array.from({ length: 25 }, (_, i) => i === 12 ? null : (i % 5) * 15 + Math.floor(i / 5) + 1) }
 const calls = (indexes: number[]) => indexes.filter(i => i !== 12).map(i => board.numbers[i] as number)
@@ -53,5 +53,38 @@ describe('evaluateBoard', () => {
   it('detects simultaneous wins on separate boards', () => {
     const other = { ...board, id: '2' }
     expect([board, other].map(item => evaluateBoard(item, calls(cases[0][1]), ['corners'])[0].remaining)).toEqual([0, 0])
+  })
+})
+
+describe('variable grid detection', () => {
+  it.each([3, 4, 5, 6, 7, 8, 9, 10])('evaluates every rule on a %i by %i grid', size => {
+    const free = size % 2 ? Math.floor(size * size / 2) : null
+    const numbers = Array.from({ length: size * size }, (_, i) => i === free ? null : 1000 + i)
+    const sizedBoard = { id: String(size), name: String(size), numbers }
+    const enabled: RuleId[] = ['corners', 'full', 'rows', 'columns', 'diagonals', 'double-diagonals']
+    const allCalls = numbers.filter((number): number is number => number !== null)
+    const results = evaluateBoard(sizedBoard, allCalls, enabled)
+    expect(results).toHaveLength(6)
+    expect(results.every(item => item.remaining === 0)).toBe(true)
+    expect(results.find(item => item.ruleId === 'double-diagonals')?.winningCells).toHaveLength(size * 2 - (free === null ? 0 : 1))
+    const alternatives = getAlternatives(size)
+    for (const rule of enabled) {
+      const cells = alternatives[rule][0]
+      const callsForRule = cells.filter(index => index !== free).map(index => numbers[index] as number)
+      expect(evaluateBoard(sizedBoard, callsForRule, [rule])[0].remaining).toBe(0)
+      const undone = evaluateBoard(sizedBoard, callsForRule.slice(1), [rule])[0]
+      expect(undone.remaining).toBe(1)
+      expect(undone.winningCells).toEqual([])
+    }
+    const incomplete = evaluateBoard(sizedBoard, allCalls.slice(1), ['full'])[0]
+    expect(incomplete.remaining).toBe(1)
+    expect(incomplete.winningCells).toEqual([])
+    expect(evaluateBoard(sizedBoard, allCalls, [])).toEqual([])
+  })
+  it('detects wins across mixed board sizes independently', () => {
+    const small: Board = { id: '3', name: '3', numbers: [1, 2, 3, 4, null, 5, 6, 7, 8] }
+    const even: Board = { id: '4', name: '4', numbers: Array.from({ length: 16 }, (_, i) => i + 1) }
+    expect([small, even].map(item => evaluateBoard(item, [1, 2, 3, 4], ['rows'])[0].remaining)).toEqual([0, 0])
+    expect([small, even].map(item => evaluateBoard(item, [1, 2], ['rows'])[0].remaining)).toEqual([1, 2])
   })
 })

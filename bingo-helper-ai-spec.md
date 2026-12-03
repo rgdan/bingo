@@ -23,8 +23,10 @@ Avoid unnecessary dependencies, backend services, authentication, and architectu
 
 - Create, edit, duplicate, and delete bingo boards.
 - Support multiple boards simultaneously.
-- Display boards using the traditional 5×5 BINGO layout.
-- Support the central free space.
+- Let each board use a square grid from 3×3 through 10×10, selected in its editor. New boards default to 5×5; boards of different sizes can coexist.
+- Derive each board's dimension from its square flat number array; do not store a separate board-size value.
+- Give odd-sized boards a permanently free center cell. Even-sized boards have no free cell.
+- When resizing, preserve values at the same row and column positions wherever they fit. Confirm before discarding numeric entries outside the new dimensions.
 - Accept integer values without a fixed upper limit in board cells and calls; values may contain more than two digits.
 - Allow Enter or Tab to move focus to the next board cell. Do not advance based on digit count.
 - Validate entries and prevent invalid or duplicate numbers within a board.
@@ -64,15 +66,15 @@ Allow users to enable one or multiple winning patterns before or during a game.
 | Rule | Winning condition |
 |---|---|
 | Cuatro esquinas | All four corner cells are marked. |
-| Tablero lleno | All cells are marked. |
+| Tablero lleno | All numeric cells are marked. |
 | Hileras | Any complete horizontal row. |
 | Columnas | Any complete vertical column. |
 | Diagonales | Either complete main diagonal. |
 | Dos diagonales | Both main diagonals are complete. |
 
-Treat the free center as permanently marked. Evaluate each enabled pattern independently; completing any enabled pattern constitutes a bingo. Use visual previews when selecting rules.
+Generate each pattern for the board's own dimensions. Treat an odd board's free center as permanently marked; even boards have no free center. Evaluate each enabled pattern independently; completing any enabled pattern constitutes a bingo. Use visual previews when selecting rules.
 
-Implement winning conditions independently of the UI using reusable, testable functions. Derive markings and winning status from the board numbers, called numbers, and selected rules rather than maintaining redundant state.
+Implement winning conditions independently of the UI using reusable, testable functions for every supported board size. Derive markings and winning status from the board numbers, called numbers, and selected rules rather than maintaining redundant state.
 
 When a board wins:
 
@@ -113,7 +115,7 @@ The primary game interface should contain only the number input, game controls, 
 
 Persist the following locally:
 
-- Registered boards.
+- Registered boards, including their dimensions as implied by their square number arrays.
 - Called numbers.
 - Selected winning rules.
 - Current game progress.
@@ -238,7 +240,7 @@ The implementation is complete when:
 
 - [ ] Multiple boards can be registered and edited.
 - [ ] Called numbers automatically update every board.
-- [ ] All supported winning patterns are correctly detected.
+- [ ] All supported winning patterns are correctly detected for 3×3 through 10×10 boards, including free-center behavior on odd and even sizes.
 - [ ] Multiple boards can win simultaneously.
 - [ ] Invalid and duplicate calls are rejected.
 - [ ] Incorrectly called numbers can be undone, including calls that caused a bingo.
@@ -261,4 +263,4 @@ Keep the application focused on being a fast, reliable bingo companion.
 
 ## 12. Assumptions
 
-This specification targets 5×5 boards with a free center, a Spanish interface, and local-only storage. The board uses BINGO column labels for familiarity, but entries and calls have no fixed bingo range or upper limit. Double diagonals, undo functionality, and proximity-to-winning indicators are included as additional features.
+This specification targets square boards from 3×3 through 10×10, with a Spanish interface and local-only storage. Odd-sized boards have a free center; even-sized boards do not. The 5×5 board uses BINGO column labels for familiarity, but entries and calls have no fixed bingo range or upper limit. Double diagonals, undo functionality, and proximity-to-winning indicators are included as additional features.
