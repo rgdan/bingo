@@ -1,0 +1,48 @@
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { initialState, loadState, saveState, STORAGE_KEY } from './gameStorage'
+
+const validBoard = { id: '1', name: 'Tablero 1', numbers: Array.from({ length: 25 }, (_, i) => i === 12 ? null : (i % 5) * 15 + Math.floor(i / 5) + 1) }
+const storage = () => {
+  const data = new Map<string, string>()
+  vi.stubGlobal('localStorage', { getItem: (key: string) => data.get(key) ?? null, setItem: (key: string, value: string) => data.set(key, value) })
+  return data
+}
+afterEach(() => vi.unstubAllGlobals())
+
+describe('game storage', () => {
+  it('starts with defaults when no state has been saved', () => {
+    const data = storage()
+    expect(loadState()).toEqual({ state: initialState(), error: null, canSave: true })
+    expect(data.size).toBe(0)
+  })
+  it('round trips a valid state', () => {
+    storage()
+    const state = { ...initialState(), boards: [validBoard], called: [1, 75] }
+    expect(saveState(state)).toBeNull()
+    expect(loadState()).toEqual({ state, error: null, canSave: true })
+  })
+  it('rejects corrupt data without changing it', () => {
+    const data = storage()
+    for (const saved of ['{', JSON.stringify({ version: 2, state: initialState() }), JSON.stringify({ version: 1, state: { ...initialState(), called: [1, 1] } }), JSON.stringify({ version: 1, state: { ...initialState(), boards: [validBoard, validBoard] } }), JSON.stringify({ version: 1, state: { ...initialState(), rules: ['invalid'] } }), JSON.stringify({ version: 1, state: { ...initialState(), theme: 'blue' } }), JSON.stringify({ version: 1, state: { ...initialState(), sound: 1 } }), JSON.stringify({ version: 1, state: { ...initialState(), boards: [{ ...validBoard, numbers: [] }] } })]) {
+      data.set(STORAGE_KEY, saved)
+      expect(loadState()).toMatchObject({ canSave: false, error: expect.any(String) })
+      expect(data.get(STORAGE_KEY)).toBe(saved)
+    }
+  })
+  it.each([
+    { ...initialState(), called: [0] },
+    { ...initialState(), called: [76] },
+    { ...initialState(), boards: [{ ...validBoard, numbers: [16, ...validBoard.numbers.slice(1)] }] },
+  ])('rejects out-of-range numbers in persisted state', state => {
+    const data = storage()
+    const saved = JSON.stringify({ version: 1, state })
+    data.set(STORAGE_KEY, saved)
+    expect(loadState()).toMatchObject({ canSave: false, error: expect.any(String) })
+    expect(data.get(STORAGE_KEY)).toBe(saved)
+  })
+  it('reports inaccessible storage on read and write', () => {
+    vi.stubGlobal('localStorage', { getItem: () => { throw new Error() }, setItem: () => { throw new Error() } })
+    expect(loadState()).toMatchObject({ canSave: false, error: expect.any(String) })
+    expect(saveState(initialState())).toEqual(expect.any(String))
+  })
+})
