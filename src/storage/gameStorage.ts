@@ -38,7 +38,8 @@ export function loadState(): { state: GameState; error: string | null; canSave: 
     if (saved === null) return { state: initialState(), error: null, canSave: true }
     const data: unknown = JSON.parse(saved)
     if (!data || typeof data !== 'object' || !('version' in data) || data.version !== 1 || !('state' in data) || !validState(data.state)) throw new Error('Invalid state')
-    return { state: data.state, error: null, canSave: true }
+    const { boards, called, rules, theme, sound } = data.state
+    return { state: { boards, called, rules, theme, sound }, error: null, canSave: true }
   } catch {
     return { state: initialState(), error: 'No se pudieron leer los datos guardados. Los cambios no se guardarán.', canSave: false }
   }
