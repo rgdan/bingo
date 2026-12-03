@@ -6,9 +6,8 @@ export function validateBoard(numbers: (number | null)[]): string | null {
   for (let i = 0; i < numbers.length; i++) {
     if (i === 12) continue
     const number = numbers[i]
-    const min = (i % 5) * 15 + 1
-    if (number === null || !Number.isInteger(number) || number < min || number > min + 14) {
-      return 'Completa cada columna con números válidos para B, I, N, G y O.'
+    if (number === null || !Number.isSafeInteger(number)) {
+      return 'Completa las casillas con números enteros.'
     }
     if (seen.has(number)) return 'No se permiten números repetidos.'
     seen.add(number)

@@ -15,14 +15,9 @@ export function BoardEditor({ board, onSave, onCancel }: Props) {
   useEffect(() => { form.current?.scrollIntoView({ block: 'start' }); form.current?.querySelector('input')?.focus({ preventScroll: true }) }, [])
 
   function change(index: number, value: string) {
-    if (!/^\d{0,2}$/.test(value)) return
+    if (!/^-?\d*$/.test(value)) return
     setValues(current => current.map((item, i) => i === index ? value : item))
     setError('')
-    if (value.length === 2) {
-      let next = index + 1
-      if (next === 12) next++
-      inputs.current[next]?.focus()
-    }
   }
 
   function save(event: React.FormEvent) {
@@ -34,8 +29,7 @@ export function BoardEditor({ board, onSave, onCancel }: Props) {
       const seen = new Set<number>()
       const invalid = numbers.findIndex((number, index) => {
         if (index === 12) return false
-        const min = index % 5 * 15 + 1
-        if (number === null || number < min || number > min + 14 || seen.has(number)) return true
+        if (number === null || !Number.isSafeInteger(number) || seen.has(number)) return true
         seen.add(number)
         return false
       })
@@ -50,8 +44,8 @@ export function BoardEditor({ board, onSave, onCancel }: Props) {
     <label className="name-label" htmlFor="board-name">Nombre del tablero<input id="board-name" value={name} onChange={event => setName(event.target.value)} maxLength={60} /></label>
     <p className="hint">Ingresa los números de cada columna.</p>
     <div className="bingo-grid editor-grid">
-      {[...letters].map((letter, index) => <span className="grid-letter" key={index}>{letter}<small>{index * 15 + 1}–{index * 15 + 15}</small></span>)}
-      {values.map((value, index) => index === 12 ? <span className="free-cell" key={index}>LIBRE</span> : <input key={index} ref={element => { inputs.current[index] = element }} value={value} onChange={event => change(index, event.target.value)} onKeyDown={event => { if (event.key === 'Enter') { event.preventDefault(); let next = index + 1; if (next === 12) next++; if (inputs.current[next]) inputs.current[next]?.focus(); else form.current?.querySelector<HTMLButtonElement>('button[type=submit]')?.focus() } }} inputMode="numeric" pattern="[0-9]*" aria-invalid={!!error} aria-describedby={error ? "board-error" : undefined} aria-label={`${letters[index % 5]}, fila ${Math.floor(index / 5) + 1}`} />)}
+      {[...letters].map((letter, index) => <span className="grid-letter" key={index}>{letter}</span>)}
+      {values.map((value, index) => index === 12 ? <span className="free-cell" key={index}>LIBRE</span> : <input key={index} ref={element => { inputs.current[index] = element }} value={value} onChange={event => change(index, event.target.value)} onKeyDown={event => { if (event.key === 'Enter') { event.preventDefault(); let next = index + 1; if (next === 12) next++; if (inputs.current[next]) inputs.current[next]?.focus(); else form.current?.querySelector<HTMLButtonElement>('button[type=submit]')?.focus() } }} inputMode="numeric" aria-invalid={!!error} aria-describedby={error ? "board-error" : undefined} aria-label={`${letters[index % 5]}, fila ${Math.floor(index / 5) + 1}`} />)}
     </div>
     {error && <p id="board-error" className="error" role="alert">{error}</p>}
     <button className="primary" type="submit">Guardar tablero</button>

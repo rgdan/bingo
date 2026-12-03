@@ -25,10 +25,11 @@ Avoid unnecessary dependencies, backend services, authentication, and architectu
 - Support multiple boards simultaneously.
 - Display boards using the traditional 5×5 BINGO layout.
 - Support the central free space.
-- Automatically advance input focus when entering board numbers.
-- Validate numbers and prevent invalid or duplicate entries within a board.
+- Accept integer values without a fixed upper limit in board cells and calls; values may contain more than two digits.
+- Allow Enter or Tab to move focus to the next board cell. Do not advance based on digit count.
+- Validate entries and prevent invalid or duplicate numbers within a board.
 - Allow users to name boards, with automatic default names (Tablero 1, Tablero 2, etc.).
-- Use traditional 75-ball column ranges: B: 1–15, I: 16–30, N: 31–45, G: 46–60, O: 61–75.
+- Keep BINGO column letters as visual headers; they do not impose number ranges on cells.
 
 Example board (`✓` indicates a called number):
 
@@ -40,6 +41,8 @@ Example board (`✓` indicates a called number):
 | 2 | 29 | 41 | 47 | 61 |
 | 15 ✓ | 17 | 43 | 58 | 75 ✓ |
 
+These sample values follow a familiar layout; the app does not enforce those column ranges.
+
 **¡BINGO! — Cuatro esquinas**
 
 ### 3.2. Live game
@@ -48,7 +51,8 @@ Example board (`✓` indicates a called number):
 - Submit numbers using Enter or a dedicated button.
 - Automatically clear and refocus the input after a successful submission.
 - Mark matching numbers across every registered board.
-- Reject numbers outside 1–75 and prevent duplicate calls.
+- Accept integer calls without a fixed bingo range or maximum; reject invalid and duplicate calls.
+- Allow a value such as `999` to be entered as one number. Board-cell focus advances with Enter or Tab, not after two digits.
 - Display previously called numbers.
 - Allow undoing the last call or removing an incorrectly entered number.
 - Update all boards and winning conditions immediately.
@@ -257,4 +261,4 @@ Keep the application focused on being a fast, reliable bingo companion.
 
 ## 12. Assumptions
 
-This specification targets traditional 75-ball bingo with 5×5 boards, a free center, a Spanish interface, and local-only storage. Columns, double diagonals, undo functionality, and proximity-to-winning indicators are included as additional features. These assumptions can be revised if the intended bingo format differs.
+This specification targets 5×5 boards with a free center, a Spanish interface, and local-only storage. The board uses BINGO column labels for familiarity, but entries and calls have no fixed bingo range or upper limit. Double diagonals, undo functionality, and proximity-to-winning indicators are included as additional features.

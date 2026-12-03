@@ -13,7 +13,7 @@ A Spanish-first bingo companion for managing boards, tracking calls, and checkin
 
 ## Features
 
-- Multiple 75-ball bingo boards with a free center.
+- Multiple bingo boards with a free center and no fixed number range.
 - Called-number tracking, undo, and configurable winning patterns.
 - Local progress with installable, offline-capable app assets.
 - Responsive Spanish-first interface.

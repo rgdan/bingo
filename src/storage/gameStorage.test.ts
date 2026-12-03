@@ -21,6 +21,18 @@ describe('game storage', () => {
     expect(saveState(state)).toBeNull()
     expect(loadState()).toEqual({ state, error: null, canSave: true })
   })
+  it('restores existing version 1 games with unrestricted numbers unchanged', () => {
+    const data = storage()
+    const numbers = [...validBoard.numbers]
+    numbers[0] = 999
+    numbers[1] = 0
+    numbers[2] = -42
+    const state = { boards: [{ id: 'saved-id', name: 'Mi tablero', numbers }], called: [999, 0, -42], rules: ['full', 'diagonals'], theme: 'dark', sound: true }
+    const saved = JSON.stringify({ version: 1, state })
+    data.set(STORAGE_KEY, saved)
+    expect(loadState()).toEqual({ state, error: null, canSave: true })
+    expect(data.get(STORAGE_KEY)).toBe(saved)
+  })
   it('rejects corrupt data without changing it', () => {
     const data = storage()
     for (const saved of ['{', JSON.stringify({ version: 2, state: initialState() }), JSON.stringify({ version: 1, state: { ...initialState(), called: [1, 1] } }), JSON.stringify({ version: 1, state: { ...initialState(), boards: [validBoard, validBoard] } }), JSON.stringify({ version: 1, state: { ...initialState(), rules: ['invalid'] } }), JSON.stringify({ version: 1, state: { ...initialState(), theme: 'blue' } }), JSON.stringify({ version: 1, state: { ...initialState(), sound: 1 } }), JSON.stringify({ version: 1, state: { ...initialState(), boards: [{ ...validBoard, numbers: [] }] } })]) {
@@ -30,10 +42,13 @@ describe('game storage', () => {
     }
   })
   it.each([
-    { ...initialState(), called: [0] },
-    { ...initialState(), called: [76] },
-    { ...initialState(), boards: [{ ...validBoard, numbers: [16, ...validBoard.numbers.slice(1)] }] },
-  ])('rejects out-of-range numbers in persisted state', state => {
+    { ...initialState(), called: [1.5] },
+    { ...initialState(), called: [Number.MAX_SAFE_INTEGER + 1] },
+    { ...initialState(), called: [Infinity] },
+    { ...initialState(), called: ['999'] },
+    { ...initialState(), boards: [{ ...validBoard, numbers: [1.5, ...validBoard.numbers.slice(1)] }] },
+    { ...initialState(), boards: [{ ...validBoard, numbers: [Number.MAX_SAFE_INTEGER + 1, ...validBoard.numbers.slice(1)] }] },
+  ])('rejects invalid numbers in persisted state', state => {
     const data = storage()
     const saved = JSON.stringify({ version: 1, state })
     data.set(STORAGE_KEY, saved)

@@ -5,8 +5,15 @@ const valid = () => Array.from({ length: 25 }, (_, i) => i === 12 ? null : (i % 
 
 describe('board validation', () => {
   it('accepts a complete traditional board', () => expect(validateBoard(valid())).toBeNull())
-  it('rejects missing cells, wrong center, ranges, duplicates and fractions', () => {
-    for (const [index, value] of [[0, null], [12, 33], [0, 16], [5, 1], [1, 16.5]] as const) {
+  it('accepts unique whole numbers in any column', () => {
+    const numbers = valid()
+    numbers[0] = 999
+    numbers[1] = 0
+    numbers[2] = -42
+    expect(validateBoard(numbers)).toBeNull()
+  })
+  it('rejects missing cells, wrong center, duplicates and invalid numbers', () => {
+    for (const [index, value] of [[0, null], [12, 33], [5, 1], [1, 16.5], [0, Infinity], [0, Number.MAX_SAFE_INTEGER + 1]] as const) {
       const numbers = valid()
       numbers[index] = value
       expect(validateBoard(numbers)).not.toBeNull()

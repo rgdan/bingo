@@ -27,7 +27,7 @@ function validState(value: unknown): value is GameState {
   if (state.theme !== 'light' && state.theme !== 'dark' || typeof state.sound !== 'boolean') return false
   if (!state.boards.every(board => board && typeof board.id === 'string' && board.id.length > 0 && typeof board.name === 'string' && board.name.trim().length > 0 && Array.isArray(board.numbers) && validateBoard(board.numbers) === null)) return false
   if (new Set(state.boards.map(board => board.id)).size !== state.boards.length) return false
-  if (!state.called.every(number => Number.isInteger(number) && number >= 1 && number <= 75) || new Set(state.called).size !== state.called.length) return false
+  if (!state.called.every(Number.isSafeInteger) || new Set(state.called).size !== state.called.length) return false
   const ids = PATTERNS.map(pattern => pattern.id)
   return state.rules.every(rule => ids.includes(rule)) && new Set(state.rules).size === state.rules.length
 }
