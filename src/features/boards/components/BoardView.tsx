@@ -23,8 +23,8 @@ export function BoardView({ board, called, rules, onEdit, onDuplicate, onDelete 
         const marked = number === null || called.includes(number)
         const won = winning.has(index)
         return <td key={index} className={`board-cell${marked ? ' marked' : ''}${won ? ' winning' : ''}`}>
-          {number === null ? <small>LIBRE</small> : number}{marked && <span className="cell-check" aria-hidden="true">✓</span>}
-          <span className="visually-hidden">{won ? ', ganador' : marked ? ', marcado' : ''}</span>
+          <div className="cell-content">{number === null ? <small>LIBRE</small> : number}{marked && <span className="cell-check" aria-hidden="true">✓</span>}
+          <span className="visually-hidden">{won ? ', ganador' : marked ? ', marcado' : ''}</span></div>
         </td>
       })}</tr>)}</tbody>
     </table>
