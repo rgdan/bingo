@@ -4,6 +4,8 @@
 
 A Spanish-first bingo companion for managing boards, tracking calls, and checking winning patterns. Game progress stays in the browser; the built app can work offline after its first successful load.
 
+[Open Bingo Helper](https://rgdan.github.io/bingo/)
+
 [![Deploy to GitHub Pages](https://github.com/rgdan/bingo/actions/workflows/deploy.yml/badge.svg)](https://github.com/rgdan/bingo/actions/workflows/deploy.yml)
 ![React](https://img.shields.io/badge/React-19-149eca?logo=react&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6?logo=typescript&logoColor=white)
