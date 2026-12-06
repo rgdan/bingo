@@ -155,11 +155,6 @@ Keep files small, focused, and organized by feature.
 │   ├── styles/
 │   ├── App.tsx
 │   └── main.tsx
-├── docs/
-│   ├── architecture/README.md
-│   ├── patterns/README.md
-│   ├── development/README.md
-│   └── deployment/README.md
 ├── README.md
 └── package.json
 ```
@@ -210,21 +205,9 @@ Do not accumulate the entire implementation into a single commit. Run relevant t
 
 ## 8. Documentation
 
-The root `README.md` should be visually appealing, concise, and suitable for a public GitHub repository.
+Keep the root `README.md` short: a centered logo, application name, short description and live link, followed by local development commands.
 
-Include:
-
-- Application name and logo.
-- Real application screenshots.
-- Live deployment link once available.
-- Concise feature overview.
-- Relevant technology badges.
-- Quick-start instructions.
-- Links to additional documentation.
-
-Separate detailed documentation into subordinate READMEs under `docs/`, covering architecture, pattern detection, development conventions, and deployment. Document secondary features in the relevant subordinate README rather than overcrowding the root README with implementation details.
-
-Keep documentation synchronized with the actual implementation. Do not fabricate screenshots, links, or deployment status.
+Omit feature lists, screenshots, technology badges and additional documentation directories. Keep the README synchronized with the actual implementation.
 
 ## 9. GitHub Pages deployment
 
