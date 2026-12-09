@@ -64,7 +64,7 @@ function App() {
       <div className="live-announcement" role="status" aria-live="polite">{announcement}</div>
       {winners.length > 0 && <section className="winner-banner" aria-label="Tableros ganadores"><strong>¡BINGO!</strong><span>{winners.map(winner => winner.text).join(' · ')}</span></section>}
       <section className="called-section" aria-labelledby="called-title"><div className="section-heading"><h2 id="called-title">Números cantados <span>{state.called.length}</span></h2><button className="text-button" disabled={!state.called.length} onClick={() => setState(current => ({ ...current, called: [] }))}>Nueva partida</button></div>
-        {state.called.length ? <div className="called-list">{state.called.map(number => <button key={number} onClick={() => setState(current => ({ ...current, called: current.called.filter(item => item !== number) }))} aria-label={`Quitar número ${number}`}>{number}<span aria-hidden="true">×</span></button>)}</div> : <p className="empty-called">Aún no hay números cantados.</p>}
+        {state.called.length ? <div className="called-list">{[...state.called].sort((a, b) => a - b).map(number => <button key={number} onClick={() => setState(current => ({ ...current, called: current.called.filter(item => item !== number) }))} aria-label={`Quitar número ${number}`}>{number}<span aria-hidden="true">×</span></button>)}</div> : <p className="empty-called">Aún no hay números cantados.</p>}
       </section>
       <div className="section-heading boards-title"><div><h2>Mis tableros</h2></div><button className="primary" onClick={newBoard}>+ Agregar tablero</button></div>
       {editing && <BoardEditor key={editing.id} board={editing} onSave={saveBoard} onCancel={() => setEditing(null)} />}
