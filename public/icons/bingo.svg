@@ -1,7 +1,32 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <rect width="64" height="64" rx="12" fill="#244ac2"/>
-  <g fill="#f3f6fb">
-    <path d="M8 8h7v7H8zm10 0h7v7h-7zm10 0h7v7h-7zm10 0h7v7h-7zm10 0h7v7h-7zM8 18h7v7H8zm10 0h7v7h-7zm20 0h7v7h-7zm10 0h7v7h-7zM8 28h7v7H8zm10 0h7v7h-7zm20 0h7v7h-7zm10 0h7v7h-7zM8 38h7v7H8zm10 0h7v7h-7zm20 0h7v7h-7zm10 0h7v7h-7zM8 48h7v7H8zm10 0h7v7h-7zm20 0h7v7h-7zm10 0h7v7h-7z"/>
+  <rect x="8" y="8" width="48" height="48" rx="7" fill="#f3f6fb" fill-opacity=".14"/>
+  <g>
+    <rect x="12" y="12" width="7" height="7" rx="1.5" fill="#f3f6fb"/>
+    <rect x="20.25" y="12" width="7" height="7" rx="1.5" fill="#f3f6fb"/>
+    <rect x="28.5" y="12" width="7" height="7" rx="1.5" fill="#f3f6fb"/>
+    <rect x="36.75" y="12" width="7" height="7" rx="1.5" fill="#f3f6fb"/>
+    <rect x="45" y="12" width="7" height="7" rx="1.5" fill="#f3f6fb"/>
+    <rect x="12" y="20.25" width="7" height="7" rx="1.5" fill="#f3f6fb"/>
+    <rect x="20.25" y="20.25" width="7" height="7" rx="1.5" fill="#f3f6fb"/>
+    <rect x="28.5" y="20.25" width="7" height="7" rx="1.5" fill="#f3f6fb"/>
+    <rect x="36.75" y="20.25" width="7" height="7" rx="1.5" fill="#f3f6fb"/>
+    <rect x="45" y="20.25" width="7" height="7" rx="1.5" fill="#f3f6fb"/>
+    <rect x="12" y="28.5" width="7" height="7" rx="1.5" fill="#f3f6fb"/>
+    <rect x="20.25" y="28.5" width="7" height="7" rx="1.5" fill="#f3f6fb"/>
+    <rect x="28.5" y="28.5" width="7" height="7" rx="1.5" fill="#ffd36b"/>
+    <rect x="36.75" y="28.5" width="7" height="7" rx="1.5" fill="#f3f6fb"/>
+    <rect x="45" y="28.5" width="7" height="7" rx="1.5" fill="#f3f6fb"/>
+    <rect x="12" y="36.75" width="7" height="7" rx="1.5" fill="#f3f6fb"/>
+    <rect x="20.25" y="36.75" width="7" height="7" rx="1.5" fill="#f3f6fb"/>
+    <rect x="28.5" y="36.75" width="7" height="7" rx="1.5" fill="#f3f6fb"/>
+    <rect x="36.75" y="36.75" width="7" height="7" rx="1.5" fill="#f3f6fb"/>
+    <rect x="45" y="36.75" width="7" height="7" rx="1.5" fill="#f3f6fb"/>
+    <rect x="12" y="45" width="7" height="7" rx="1.5" fill="#f3f6fb"/>
+    <rect x="20.25" y="45" width="7" height="7" rx="1.5" fill="#f3f6fb"/>
+    <rect x="28.5" y="45" width="7" height="7" rx="1.5" fill="#f3f6fb"/>
+    <rect x="36.75" y="45" width="7" height="7" rx="1.5" fill="#f3f6fb"/>
+    <rect x="45" y="45" width="7" height="7" rx="1.5" fill="#f3f6fb"/>
   </g>
-  <rect x="28" y="28" width="7" height="7" rx="1.2" fill="#ffd36b"/>
+  <path d="m32 29.5.8 1.6 1.7.2-1.2 1.2.3 1.7-1.6-.8-1.6.8.3-1.7-1.2-1.2 1.7-.2Z" fill="#244ac2"/>
 </svg>
