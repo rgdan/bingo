@@ -77,16 +77,20 @@ main { padding-top: 18px; padding-bottom: 60px; }
 .editor-grid input { width: 100%; height: 100%; aspect-ratio: 1; text-align: center; padding: 4px; font-size: 1rem; font-weight: 700; }
 .board-editor > .primary { margin-top: 14px; }
 .settings { border-top: 1px solid var(--line); margin-top: 36px; }
-.settings > summary { padding: 16px 0; min-height: 48px; font-weight: 750; list-style: none; }
-.settings > summary span { float: right; }
+.settings summary { padding: 16px 0; min-height: 48px; font-weight: 750; }
+.settings summary span { margin-left: 12px; font-size: .8rem; font-weight: 500; color: var(--muted); }
 .settings-content { padding-bottom: 10px; }
 .settings h2 { font-size: 1rem; margin-bottom: 5px; }
-.rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 4px 20px; margin-top: 12px; }
-.rule { display: flex; align-items: center; gap: 10px; min-height: 52px; font-weight: 600; font-size: .87rem; cursor: pointer; }
-.rule-preview { display: grid; grid-template-columns: repeat(5, 5px); gap: 2px; }
-.rule-preview i { width: 5px; height: 5px; background: var(--line); }
+.rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 8px; margin-top: 10px; }
+.rule { display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid var(--border); border-radius: 5px; background: var(--surface); min-height: 84px; font-size: .87rem; cursor: pointer; }
+.rule.selected { border-color: var(--accent); background: var(--marked); }
+.rule input { flex-shrink: 0; }
+.rule-copy { display: grid; gap: 4px; min-width: 0; }
+.rule-copy small { color: var(--muted); font-size: .8rem; line-height: 1.4; }
+.rule-preview { display: grid; grid-template-columns: repeat(5, 7px); gap: 2px; flex-shrink: 0; }
+.rule-preview i { width: 7px; height: 7px; background: var(--surface); border: 1px solid var(--border); }
 .rule-preview i.active { background: var(--accent); }
-.preferences { display: flex; flex-wrap: wrap; gap: 8px 24px; border-top: 1px solid var(--line); margin-top: 14px; padding-top: 12px; }
+.preferences { display: flex; flex-wrap: wrap; gap: 8px 24px; }
 .preferences label { display: flex; align-items: center; gap: 8px; min-height: 44px; }
 .danger { margin-top: 16px; }
 @media (min-width: 700px) { .header, main { padding-left: 24px; padding-right: 24px; } .call-form { padding-left: 24px; padding-right: 24px; } }
@@ -95,3 +99,19 @@ main { padding-top: 18px; padding-bottom: 60px; }
 .board-table .board-cell { font-size: clamp(.875rem, 30cqw / var(--grid-size), 1.25rem); display: table-cell; height: auto; aspect-ratio: auto; text-align: center; padding: 0; }
 .cell-content { display: grid; place-items: center; position: relative; width: 100%; aspect-ratio: 1; overflow-wrap: anywhere; overflow: auto; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.rule-fieldset, .preferences { min-width: 0; border: 0; padding: 0; margin: 20px 0 0; }
+.rule-fieldset legend, .preferences legend { font-weight: 700; padding: 0; }
+.app-settings, .custom-rules, .delete-boards { border-top: 1px solid var(--line); margin-top: 20px; }
+.custom-rules, .delete-boards { padding-top: 20px; }
+.settings h3 { font-size: .95rem; margin-bottom: 6px; }
+.custom-rule { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.custom-rule label { display: flex; align-items: center; gap: 8px; min-height: 44px; flex: 1 1 200px; overflow-wrap: anywhere; }
+.custom-rule .danger { margin-top: 0; }
+.custom-rule-editor { display: grid; gap: 10px; max-width: 520px; margin-top: 18px; }
+.custom-rule-editor > label { font-size: .85rem; font-weight: 700; }
+.custom-rule-editor select { min-height: 44px; border: 1px solid var(--border); border-radius: 4px; padding: 8px; font: inherit; background: var(--surface); color: var(--ink); }
+.custom-rule-grid { overflow-x: auto; padding: 4px; }
+.custom-rule-row { display: grid; grid-template-columns: repeat(var(--grid-size), minmax(44px, 1fr)); gap: 4px; min-width: calc(var(--grid-size) * 48px - 4px); margin-bottom: 4px; }
+.custom-rule-row button { padding: 0; aspect-ratio: 1; min-height: 44px; }
+.custom-rule-row button.active { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+@media (max-width: 420px) { .called-section > .section-heading { align-items: flex-start; flex-wrap: wrap; } }
