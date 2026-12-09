@@ -30,7 +30,7 @@ describe('game storage', () => {
     const state = { boards: [{ id: 'saved-id', name: 'Mi tablero', numbers }], called: [999, 0, -42], rules: ['full', 'diagonals'], theme: 'dark', sound: true }
     const saved = JSON.stringify({ version: 1, state })
     data.set(STORAGE_KEY, saved)
-    expect(loadState()).toEqual({ state, error: null, canSave: true })
+    expect(loadState()).toEqual({ state: { ...state, customRules: [] }, error: null, canSave: true })
     expect(data.get(STORAGE_KEY)).toBe(saved)
   })
   it('loads mixed board sizes and ignores a retired size preference', () => {
@@ -65,5 +65,32 @@ describe('game storage', () => {
     vi.stubGlobal('localStorage', { getItem: () => { throw new Error() }, setItem: () => { throw new Error() } })
     expect(loadState()).toMatchObject({ canSave: false, error: expect.any(String) })
     expect(saveState(initialState())).toEqual(expect.any(String))
+  })
+})
+
+describe('custom rule storage', () => {
+  const rule = { id: 'custom:one', name: 'Letra L', size: 3, cells: [0, 3, 6, 7, 8], enabled: true }
+  it('persists named custom rules and their enabled state', () => {
+    storage()
+    const state = { ...initialState(), customRules: [rule, { ...rule, id: 'custom:two', enabled: false }] }
+    expect(saveState(state)).toBeNull()
+    expect(loadState()).toEqual({ state, error: null, canSave: true })
+  })
+  it.each([
+    null, {}, { ...rule, id: 'rows' }, { ...rule, name: ' ' }, { ...rule, name: 'a'.repeat(81) },
+    { ...rule, size: 2 }, { ...rule, size: 11 }, { ...rule, size: 3.5 },
+    { ...rule, cells: [] }, { ...rule, cells: [0, 0] }, { ...rule, cells: [-1] },
+    { ...rule, cells: [9] }, { ...rule, cells: [0.5] }, { ...rule, enabled: 'yes' },
+  ])('rejects an invalid custom rule without overwriting saved data', invalid => {
+    const data = storage()
+    const saved = JSON.stringify({ version: 1, state: { ...initialState(), customRules: [invalid] } })
+    data.set(STORAGE_KEY, saved)
+    expect(loadState()).toMatchObject({ canSave: false, error: expect.any(String) })
+    expect(data.get(STORAGE_KEY)).toBe(saved)
+  })
+  it('rejects duplicate rule ids', () => {
+    const data = storage()
+    data.set(STORAGE_KEY, JSON.stringify({ version: 1, state: { ...initialState(), customRules: [rule, rule] } }))
+    expect(loadState().canSave).toBe(false)
   })
 })

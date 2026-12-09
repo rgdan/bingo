@@ -28,7 +28,7 @@ function App() {
   const [editing, setEditing] = useState<Board | null>(null)
   const [announcement, setAnnouncement] = useState('')
   const previous = useRef<Set<string> | null>(null)
-  const winners = state.boards.flatMap(board => evaluateBoard(board, state.called, state.rules)
+  const winners = state.boards.flatMap(board => evaluateBoard(board, state.called, state.rules, state.customRules)
     .filter(result => result.remaining === 0)
     .map(result => ({ key: `${board.id}:${result.ruleId}`, text: `${board.name}: ${result.label}` })))
   const winnerKey = winners.map(winner => winner.key).join('|')
@@ -68,8 +68,8 @@ function App() {
       </section>
       <div className="section-heading boards-title"><div><h2>Mis tableros</h2></div><button className="primary" onClick={newBoard}>+ Agregar tablero</button></div>
       {editing && <BoardEditor key={editing.id} board={editing} onSave={saveBoard} onCancel={() => setEditing(null)} />}
-      {state.boards.length ? <div className="boards-grid">{state.boards.map(board => <BoardView key={board.id} board={board} called={state.called} rules={state.rules} onEdit={() => setEditing(board)} onDuplicate={() => setState(current => ({ ...current, boards: [...current.boards, { ...board, id: crypto.randomUUID(), name: nextBoardName(current.boards), numbers: [...board.numbers] }] }))} onDelete={() => deleteBoard(board)} />)}</div> : !editing && <p className="empty-boards">Todavía no tienes tableros. Agrega uno para comenzar.</p>}
-      <Settings rules={state.rules} theme={state.theme} sound={state.sound} onRules={rules => setState(current => ({ ...current, rules }))} onTheme={() => setState(current => ({ ...current, theme: current.theme === 'light' ? 'dark' : 'light' }))} onSound={() => setState(current => ({ ...current, sound: !current.sound }))} hasBoards={!!state.boards.length} onDeleteAll={() => { if (window.confirm('¿Eliminar todos los tableros? Esta acción no se puede deshacer.')) setState(current => ({ ...current, boards: [] })) }} />
+      {state.boards.length ? <div className="boards-grid">{state.boards.map(board => <BoardView key={board.id} board={board} called={state.called} rules={state.rules} customRules={state.customRules} onEdit={() => setEditing(board)} onDuplicate={() => setState(current => ({ ...current, boards: [...current.boards, { ...board, id: crypto.randomUUID(), name: nextBoardName(current.boards), numbers: [...board.numbers] }] }))} onDelete={() => deleteBoard(board)} />)}</div> : !editing && <p className="empty-boards">Todavía no tienes tableros. Agrega uno para comenzar.</p>}
+      <Settings customRules={state.customRules} onCustomRules={customRules => setState(current => ({ ...current, customRules }))} rules={state.rules} theme={state.theme} sound={state.sound} onRules={rules => setState(current => ({ ...current, rules }))} onTheme={() => setState(current => ({ ...current, theme: current.theme === 'light' ? 'dark' : 'light' }))} onSound={() => setState(current => ({ ...current, sound: !current.sound }))} hasBoards={!!state.boards.length} onDeleteAll={() => { if (window.confirm('¿Eliminar todos los tableros? Esta acción no se puede deshacer.')) setState(current => ({ ...current, boards: [] })) }} />
     </main>
   </div>
 }

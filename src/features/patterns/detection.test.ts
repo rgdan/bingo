@@ -88,3 +88,19 @@ describe('variable grid detection', () => {
     expect([small, even].map(item => evaluateBoard(item, [1, 2], ['rows'])[0].remaining)).toEqual([1, 2])
   })
 })
+
+describe('custom rules', () => {
+  it.each([3, 4, 5, 6, 7, 8, 9, 10])('tracks custom cells and undo for size %i', size => {
+    const free = size % 2 ? Math.floor(size * size / 2) : null
+    const numbers = Array.from({ length: size * size }, (_, i) => i === free ? null : i + 1)
+    const custom = { id: 'custom:test', name: 'Mi regla', size, cells: [0, size * size - 1], enabled: true }
+    const sized = { id: 'sized', name: 'Sized', numbers }
+    expect(evaluateBoard(sized, [1], [], [custom])[0]).toMatchObject({ label: 'Mi regla', remaining: 1, winningCells: [] })
+    expect(evaluateBoard(sized, [1, size * size], [], [custom])[0]).toMatchObject({ remaining: 0, winningCells: custom.cells })
+    expect(evaluateBoard(sized, [], [], [{ ...custom, enabled: false }])).toEqual([])
+    expect(evaluateBoard(sized, [], [], [{ ...custom, size: size === 10 ? 3 : 10 }])).toEqual([])
+  })
+  it('counts the free center in custom rules without requiring a call', () => {
+    expect(evaluateBoard(board, [board.numbers[0] as number], [], [{ id: 'custom:free', name: 'Centro', size: 5, cells: [0, 12], enabled: true }])[0]).toMatchObject({ remaining: 0, winningCells: [0, 12] })
+  })
+})

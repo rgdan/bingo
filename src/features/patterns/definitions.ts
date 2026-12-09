@@ -20,3 +20,22 @@ export const PATTERNS: { id: RuleId; label: string; preview: number[] }[] = [
   { id: 'diagonals', label: 'Diagonales', preview: preview.diagonals[0] },
   { id: 'double-diagonals', label: 'Dos diagonales', preview: preview['double-diagonals'][0] },
 ]
+
+export type CustomRule = {
+  id: string
+  name: string
+  size: number
+  cells: number[]
+  enabled: boolean
+}
+
+export function isCustomRule(value: unknown): value is CustomRule {
+  if (!value || typeof value !== 'object') return false
+  const rule = value as CustomRule
+  return typeof rule.id === 'string' && rule.id.startsWith('custom:') && rule.id.length > 7
+    && typeof rule.name === 'string' && rule.name.trim().length > 0 && rule.name.length <= 80
+    && Number.isInteger(rule.size) && rule.size >= 3 && rule.size <= 10
+    && typeof rule.enabled === 'boolean' && Array.isArray(rule.cells) && rule.cells.length > 0
+    && rule.cells.every(cell => Number.isInteger(cell) && cell >= 0 && cell < rule.size * rule.size)
+    && new Set(rule.cells).size === rule.cells.length
+}

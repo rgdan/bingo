@@ -1,20 +1,20 @@
 import { useRef } from 'react'
 import type { Board } from '../types'
-import type { RuleId } from '../../patterns/definitions'
+import type { RuleId, CustomRule } from '../../patterns/definitions'
 import { evaluateBoard } from '../../patterns/detection'
 import { getColumnLabels, getGridSize } from '../utils/grid'
 import type { CSSProperties } from 'react'
 
-type Props = { board: Board; called: number[]; rules: RuleId[]; onEdit: () => void; onDuplicate: () => void; onDelete: () => void }
+type Props = { board: Board; called: number[]; rules: RuleId[]; customRules?: CustomRule[]; onEdit: () => void; onDuplicate: () => void; onDelete: () => void }
 
-export function BoardView({ board, called, rules, onEdit, onDuplicate, onDelete }: Props) {
+export function BoardView({ board, called, rules, customRules, onEdit, onDuplicate, onDelete }: Props) {
   const menu = useRef<HTMLDetailsElement>(null)
   function select(action: () => void) {
     if (menu.current) menu.current.open = false
     action()
   }
   const size = getGridSize(board.numbers)
-  const results = evaluateBoard(board, called, rules)
+  const results = evaluateBoard(board, called, rules, customRules)
   const winning = new Set(results.flatMap(result => result.winningCells))
   return <article className="board">
     <div className="board-heading"><h3>{board.name} <small>({size} × {size})</small></h3><details ref={menu} className="board-menu"><summary aria-label={`Opciones de ${board.name}`}>•••</summary><div><button onClick={() => select(onEdit)}>Editar</button><button onClick={() => select(onDuplicate)}>Duplicar</button><button onClick={() => select(onDelete)}>Eliminar</button></div></details></div>
